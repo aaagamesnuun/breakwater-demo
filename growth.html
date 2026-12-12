@@ -1,0 +1,41 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>破壊で稼いだ金を、いつ払うか ｜ BREAKWATER 設計ボード</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:820px;padding:5vw 5vw 80px;background:#101820;color:#e2ebef;font:16px/1.85 system-ui,sans-serif}h1,h2,h3{line-height:1.4;text-wrap:balance}h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.04em}h2{margin-top:2em}small,a,summary{color:#85e4dc}b,output{color:#ffcb75}section,details{border-top:1px solid #40515c;margin-top:24px}aside{background:#1c2a35;padding:20px;border-left:4px solid #ffcb75}summary{cursor:pointer;padding:14px 0;font-weight:700}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:7px 3px;text-align:right;border-bottom:1px solid #344755}td:first-child,th:first-child{text-align:left}.row{display:flex;gap:6px;flex-wrap:wrap}.row span{flex:1 0 100px;background:#233744;padding:12px}input{width:100%;accent-color:#ffcb75}output{font-weight:700}footer{margin-top:40px;color:#adc0cb;font-size:14px}
+</style>
+<main><small>BREAKWATER　/　設計ボード　　2026.12.13</small>
+<h1>破壊で稼いだ金を、<br>いつ払うか。</h1>
+<p>いまは成長の仕組みを見直す段階。Web 1.7.1 はそのまま残す。次の試作では、渋谷で車を壊した直後に「今日払うと強くなる。でも今買えば明日はもっと壊せる」と迷えるかを見る。</p>
+<aside><b>推奨　最初の支払いで、次の一撃を変える。</b><br>たとえば完納すると、翌日は最初の一撃で周囲の標識も倒れる。一方、稼ぎを工具に回せば、毎回少ない打数で車を壊せる。どちらを選んだかが、翌朝の狙い所に表れる。</aside>
+<h2>Bills Must Be Paid で見えた仕組み</h2>
+<p>スタミナを使って貯金箱を割る。稼ぎでスキルを買い、請求を払うと別枠のパークを得る。支払額は破産後の装備にもつながる。支出のたびに、次のラン、今の周回、次の周回のどこで得をするかが変わる。</p>
+<section><h2>01　最初の買い物は安く、次は同額で迷わせる</h2>
+<p>初期設定はスタミナ100、消耗率7、攻撃速度0.75、打撃半径1、ダメージ1。最初のダメージ強化は $1 で +1。その先の4つはすべて $12。下段はデータ上の加算値。</p>
+<div class="row"><span>スタミナ<br><b>+20</b></span><span>収益<br><b>+0.35</b></span><span>攻撃速度<br><b>+0.25</b></span><span>打撃半径<br><b>+0.6</b></span></div>
+<p>速度か半径を取ると、開始時の貯金箱を2個増やす $30 の強化につながる。異なる選択から同じ強化へ戻れるので、片方を選んでも先の遊びを失いにくい。</p>
+<details><summary>211枠の内訳と前提条件</summary><p>メインツリーの参照先は重複なし。通常199、限界突破12。分類別では打撃92、連撃・速度系44、幸運38、持久21、貯金箱16。種別では能力強化180、パッシブ19、解放12。全枠が1段階で、同じ能力を伸ばす場合も別の枠を買う。</p>
+<p>ツリー内の前提なしが5枠（通常1、限界突破4）。前提1つが198枠、複数すべてが必要なものが7枠、2つのどちらかでよいものが1枠。全前提の参照先を照合済み。ツリー外の解放制限は別途あり得る。</p></details></section>
+<section><h2>02　請求には期限と利率がある</h2>
+<p>通常19件とボス用1件。基本間隔2ラン、ばらつき0、初回遅延1、同時保有上限1。最初は即時払い。以降は猶予を使って強化に先行投資できる。初回の演出による繰り延べや、未払い時の次の到着日は未確認。</p>
+<table><thead><tr><th>設定順</th><th>額面 $</th><th>猶予ラン</th><th>利率</th></tr></thead><tbody id="bills"></tbody></table>
+<details><summary>残りの請求とボス用の設定</summary><table><thead><tr><th>設定順</th><th>額面 $</th><th>猶予ラン</th><th>利率</th></tr></thead><tbody id="later"></tbody></table><p>ボスは別参照。実際の請求額の補正や利息の計算周期はこの表から確定できない。</p></details>
+<p>一部支払いと残額の記録がある。支払い報酬は67種類の候補と3枚分の表示枠を確認。早払い還付、猶予延長、支払い直後のスタミナ増加のほか、収益が増える代わりに期限が短くなる選択もある。早払いの特典は対応する能力がある場合の効果。</p>
+<details><summary>抽選と借金をどう扱っているか</summary><p>報酬には新規候補の重み1.5、育成途中0.5、レア度ごとの重み1 / 0.65 / 0.25 / 0.1 がある。出現率そのものではない。前提条件や抽選回数による補正もある。</p><p>融資の初期金利設定は10%、融資サイクル倍率1.2。毎日の取り分は5%から1ポイントずつ増えて上限10%。ゲーム内説明では、この取り分を支払っても残債は減らない。借入中に強くなる能力もある。別に、指定数の貯金箱を壊すと解消する負債の仕組みもある。請求の延滞とは区別して扱う。</p></details></section>
+<section><h2>03　破産しても、払った額は成長に残る</h2>
+<p>説明文と設定では支払額 $50 ごとにレガシー1ポイント。獲得不足時の1ポイント救済文言もある。発動条件や端数の扱いは未確認。破産で現金、ハンマー、ガジェット、スキル、貯金箱を失い、次の周回に向けて指輪やブレスレットを買える。ショップ設定は22枠。早払いの積み重ねがその周回の威力や速度に効く装備もある。</p></section>
+<section><small>ここからは BREAKWATER 独自の試作案</small><h2>車を壊した直後に、二つの使い道を見せる</h2>
+<p>30秒制と往復納品を一度外す。移動や照準では消耗せず、工具を振るたびに体力を使う。壊した場で入金し、体力が尽きたら精算。初日はタクシーを3打で壊せる想定。戦車と融資は、この選択を評価してから加える。</p>
+<aside><label for="cash">精算の例　手元に <output id="yen"></output></label><input id="cash" type="range" min="4000" max="18000" step="1000" value="10000"><div id="choice" aria-live="polite"></div><small>試作用の仮額。請求は明日まで。スライダーで両方買える境目を確認できる。</small></aside>
+<h3>最初の10分で確かめたいこと</h3>
+<p><b>1分</b>　最初の一台から入金まで迷わず進み、何打残っているかが分かる。</p>
+<p><b>5分</b>　支払った人は標識のそばに車を探し、工具を買った人は車を続けて狙う。選択で実際に移動先が変わるかを見る。</p>
+<p><b>10分</b>　支払い履歴から次の周回に残る設備が見える。初回の失敗後、前より少ない打撃で一台壊せるところまで検証する。</p>
+<p>一撃ごとに消耗するなら、攻撃速度だけ上げても壊せる量は増えない。序盤は「必要打数を減らす」「隣も巻き込む」「壊した時に体力を戻す」を優先する。</p></section>
+<footer>調査対象　Steam Windows版 build 24759944。2026年12月13日。<a href="https://store.steampowered.com/app/4421010/Bills_Must_Be_Paid/?l=japanese">公式説明</a>、配布版の設定値、型情報、日本語表示を照合。開発用ソースと実行時の計算順は確認できていない。消耗の単位、延滞から強制破産までの条件、倍率の適用順は未確定。試作案は未実装。感想はチャットへ。</footer></main>
+<script>
+const amounts=[20,45,200,750,1000,2700,5800,12000,34000,65000,250000,700000,1000000,4400000,7000000,16000000,24000000,36000000,56000000,30000000], grace=[0,4,4,8,4,4,4,4,4,4,5,4,6,4,4,4,4,4,4,3],rate=[5,5,5,15,25,25,25,10,10,12,12,15,15,18,18,20,20,20,22,0];
+const el=id=>document.getElementById(id), fmt=n=>n.toLocaleString('ja-JP');
+amounts.forEach((v,i)=>{const row=el(i<4?'bills':'later').insertRow();for(const cell of [i===19?'ボス':i+1,fmt(v),i?grace[i]:'即時',rate[i]+'%'])row.insertCell().textContent=cell});
+function show(){let n=Number(el('cash').value);el('yen').textContent=fmt(n)+'円';el('choice').textContent=n>=14000?'請求8,000円と工具6,000円の両方を払える。残り'+fmt(n-14000)+'円。':n>=8000?'完納なら翌朝の一撃で周囲も壊せて、残り'+fmt(n-8000)+'円。工具なら車が3打から2打になり、明日あと'+fmt(14000-n)+'円稼げば完納。':n>=6000?'工具を買うと、明日あと'+fmt(14000-n)+'円必要。温存すれば不足は'+fmt(8000-n)+'円。':'どちらにも足りない。明日あと'+fmt(8000-n)+'円で完納。'}
+el('cash').oninput=show;show()
+</script></html>
